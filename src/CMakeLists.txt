@@ -62,12 +62,17 @@ elseif(${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU")  # g++ / gcc
 
 	SET( CMAKE_COMPILE_COMMON " -pthread -D__STDC_CONSTANT_MACROS -fomit-frame-pointer  -pipe -Wall -Wextra -pedantic -Wno-sign-conversion -Wtype-limits ")
 
+	SET(TOOLCHAIN "gcc") 
+
 	if (MINGW)
 		MESSAGE(STATUS "Plataform: MINGW" )
 		message(STATUS "Mingw path: $ENV{MINGWDIR} ")
 		set(CMAKE_LEGACY_MINGW_WIN32 0)
+	elseif(RASPBERRY_VERSION )
+		MESSAGE(STATUS "Plataform: Raspberry" )
+		SET(TOOLCHAIN "rpi")
 	elseif(UNIX)
-    	MESSAGE (STATUS "Plataform: UNIX" )
+    	MESSAGE (STATUS "Plataform: UNIX (not specified)" )
     else()
     	MESSAGE (STATUS "Plataform: Unknown" )
 	endif()
@@ -83,9 +88,11 @@ elseif(${CMAKE_CXX_COMPILER_ID} STREQUAL "GNU")  # g++ / gcc
 	SET( CMAKE_CXX_FLAGS 	 " ${CMAKE_COMPILE_COMMON} ")
 	
 	#Redefine output dir ...
-	set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/../bin/gcc/${CMAKE_BUILD_TYPE})
-	set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/../bin/gcc/${CMAKE_BUILD_TYPE})
-	set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${PROJECT_SOURCE_DIR}/../bin/gcc/${CMAKE_BUILD_TYPE})
+	set(OUTPUT_DIRECTORY 			   ${PROJECT_SOURCE_DIR}/../bin/${TOOLCHAIN}/${CMAKE_BUILD_TYPE})
+	set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${OUTPUT_DIRECTORY})
+	set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${OUTPUT_DIRECTORY})
+	set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${OUTPUT_DIRECTORY})
+	
 	LINK_DIRECTORIES(${CMAKE_ARCHIVE_OUTPUT_DIRECTORY})		
 endif()
 
